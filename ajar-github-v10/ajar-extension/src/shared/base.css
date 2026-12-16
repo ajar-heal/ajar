@@ -1,0 +1,192 @@
+/* Ajar v3 look: cream paper, espresso ink, Figtree, soft buttons, plain dark toggles. */
+
+@font-face {
+  font-family: "Figtree";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: block;
+  src: url("../../assets/fonts/figtree-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Figtree";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: block;
+  src: url("../../assets/fonts/figtree-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+1EF2-1EFF, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* Steph's own handwriting, used only where you write your name. Letters
+   she didn't draw fall back to Figtree. */
+@font-face {
+  font-family: "Steph Hand";
+  font-display: block;
+  src: url("../../assets/fonts/steph-hand.otf") format("opentype");
+}
+
+:root {
+  --ink: #432c22;
+  --ink-2: #5c4739;
+  --ink-3: #6b5849;
+  --paper: #fbf6ef;
+  --ground: #f1e9de;
+  --well: #f6efe6;
+  --line: #efe6da;
+  --edge: #e3d8cb;
+  --soft-btn: #ede4d9;
+  --toggle-off: #d6c9bb;
+  --ok-bg: #eaf0e2;
+  --ok-ink: #4c5e3c;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  font-family: Figtree, system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+}
+button, input, textarea, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+a { color: var(--ink); }
+a:hover { color: #000; }
+
+.wordmark { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
+
+.chip-ok {
+  display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px;
+  border-radius: 999px; background: var(--ok-bg); color: var(--ok-ink);
+  font-size: 13px; font-weight: 600;
+}
+.chip-quiet {
+  display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px;
+  border-radius: 999px; background: var(--soft-btn); color: var(--ink-2);
+  font-size: 13px; font-weight: 600;
+}
+
+.label { font-size: 13px; font-weight: 600; color: var(--ink-2); }
+
+.mode-card {
+  display: flex; align-items: center; gap: 10px; width: 100%;
+  padding: 10px 12px; border: 0; border-radius: 16px; text-align: left;
+}
+.mode-card svg { height: 22px; width: 28px; flex: none; }
+.mode-card .t { font-size: 14px; font-weight: 700; line-height: 1.25; }
+.mode-card .s { font-size: 12px; color: var(--ink-2); margin-top: 1px; }
+
+.well { background: var(--well); border-radius: 20px; padding: 4px 16px; }
+.row {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  padding: 13px 0; min-height: 48px;
+}
+.row + .row { border-top: 1px solid var(--line); }
+.row .t { font-size: 15px; font-weight: 500; line-height: 20px; }
+.row .s { font-size: 13px; color: var(--ink-3); margin-top: 2px; line-height: 17px; }
+.row .end { font-size: 13px; font-weight: 600; color: var(--ink-2); flex: none; display: flex; align-items: center; gap: 4px; }
+button.row { width: 100%; border: 0; background: none; text-align: left; color: inherit; }
+
+.toggle {
+  width: 46px; height: 28px; border: 0; border-radius: 14px; background: var(--toggle-off);
+  padding: 3px; display: flex; justify-content: flex-start; flex: none;
+  transition: background-color 0.18s ease;
+}
+.toggle span {
+  width: 22px; height: 22px; border-radius: 11px; background: var(--paper); display: block;
+  transition: transform 0.18s ease;
+}
+.toggle[aria-pressed="true"] { background: var(--ink); }
+.toggle[aria-pressed="true"] span { transform: translateX(18px); }
+
+.btn {
+  height: 52px; width: 100%; border-radius: 26px; background: var(--soft-btn);
+  color: var(--ink); border: 0; font-size: 16px; font-weight: 600;
+}
+.btn:hover { filter: brightness(0.98); }
+/* Soft tonal buttons (Steph's pick): no dark pills anywhere.
+   Primary on cream is #F3E5D0; on a mode-colored screen it is that color
+   about 7.5% darker, set inline. Secondary is #EDE4D9 on cream. */
+.btn-primary { background: var(--primary, #f3e5d0); }
+.btn-text {
+  height: 44px; width: 100%; border: 0; background: transparent;
+  color: var(--ink-2); font-size: 15px; font-weight: 600;
+}
+.btn-text:hover { color: var(--ink); }
+.btn-small {
+  height: 36px; padding: 0 16px; border-radius: 18px; border: 0;
+  background: var(--soft-btn); font-size: 14px; font-weight: 600;
+  white-space: nowrap; flex: none;
+}
+.btn-small:hover { background: #e6dccf; }
+
+.note { font-size: 13px; line-height: 17px; color: var(--ink-2); }
+
+@media (prefers-reduced-motion: reduce) {
+  .toggle, .toggle span { transition: none; }
+}
+
+/* v9: pressing should feel like pressing something (Steph). Things sink a
+   little and a touch darker while held, then spring back on release. The
+   press is quick; the return overshoots slightly, like a real key. */
+.btn, .btn-small, .btn-text, .pill-btn, .ink-btn, .toggle, .sun-btn, .page-add, .back,
+button.row, .mode-card, .chip, .shelf-thing {
+  transition-property: transform, box-shadow, background-color, filter, color;
+  transition-duration: 340ms;
+  transition-timing-function: cubic-bezier(.34, 1.56, .64, 1);
+  -webkit-tap-highlight-color: transparent;
+}
+.btn, .pill-btn, .btn-small { box-shadow: 0 1.5px 0 rgba(67, 44, 34, .10), 0 3px 8px -4px rgba(67, 44, 34, .18); }
+.btn:active, .btn-small:active, .pill-btn:active, .ink-btn:active {
+  transform: translateY(1.5px) scale(.975);
+  box-shadow: 0 0 0 rgba(67, 44, 34, 0), 0 1px 2px -1px rgba(67, 44, 34, .2);
+  transition-duration: 90ms; transition-timing-function: ease-out;
+}
+.btn-text:active, .page-add:active, .back:active, .sun-btn:active { transform: scale(.95); transition-duration: 90ms; transition-timing-function: ease-out; }
+button.row:active { transform: scale(.99); transition-duration: 90ms; transition-timing-function: ease-out; }
+.mode-card:has(> .grow:active) { transform: scale(.985); transition-duration: 90ms; transition-timing-function: ease-out; }
+/* the switch: the knob squashes wide under your finger, then slides */
+.toggle span { transition: transform 0.32s cubic-bezier(.34, 1.4, .64, 1), width 0.16s ease; }
+.toggle:active { transform: scale(.96); transition-duration: 90ms; }
+.toggle:active span { width: 27px; }
+.toggle[aria-pressed="true"]:active span { transform: translateX(13px); }
+@media (prefers-reduced-motion: reduce) {
+  .btn, .btn-small, .btn-text, .pill-btn, .ink-btn, .toggle, .sun-btn, .page-add, .back, button.row, .mode-card { transition: none; }
+  .btn:active, .btn-small:active, .pill-btn:active, .ink-btn:active { transform: none; }
+}
+
+/* v9: switching on should feel good (Steph): the knob lands with a bounce,
+   the switch buzzes for a beat, and a soft ring spreads out. Off just settles. */
+.toggle { position: relative; }
+.toggle.pop-on { animation: tg-buzz 520ms ease-in-out 220ms both; }
+.toggle.pop-on span { animation: tg-land 760ms cubic-bezier(.33, 1, .68, 1) both; }
+.toggle.pop-off span { animation: tg-settle 560ms cubic-bezier(.33, 1, .68, 1) both; }
+/* A: soft. The knob glides over, gives a gentle squish, and the switch hums twice. */
+@keyframes tg-land {
+  0%   { transform: translateX(0) scale(1, 1); }
+  45%  { transform: translateX(19.5px) scale(1.08, .94); }
+  70%  { transform: translateX(17.6px) scale(.98, 1.02); }
+  100% { transform: translateX(18px) scale(1, 1); }
+}
+@keyframes tg-buzz {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-.8px); }
+  40% { transform: translateX(.8px); }
+  60% { transform: translateX(-.5px); }
+  80% { transform: translateX(.3px); }
+}
+@keyframes tg-settle {
+  0%   { transform: translateX(18px); }
+  70%  { transform: translateX(-.8px); }
+  100% { transform: translateX(0); }
+}
+.mode-card.card-on { animation: card-on 760ms cubic-bezier(.33, 1, .68, 1) both; }
+@keyframes card-on {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.008); }
+  100% { transform: scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .toggle.pop-on, .toggle.pop-on span, .toggle.pop-off span, .mode-card.card-on { animation: none; }
+}

@@ -1,0 +1,32 @@
+body { width: 360px; background: var(--paper); }
+.pop {
+  position: relative; isolation: isolate; overflow: hidden;
+  min-height: 540px; padding: 22px; display: flex; flex-direction: column; gap: 14px;
+}
+.pop .chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.pop .modes { display: flex; flex-direction: column; gap: 10px; }
+.pop .mode-card { cursor: pointer; transition: filter 0.15s ease; }
+.pop .mode-card:hover { filter: brightness(0.98); }
+.pop h1 { margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.08; }
+.pop .lead { font-size: 14px; line-height: 19px; color: var(--ink-2); margin: 0; }
+.pop .bottom { margin-top: auto; display: flex; flex-direction: column; gap: 8px; }
+/* The board's ribbon sits at y 434-606 of 740; shift it up into this shorter popup. */
+.pop .ribbon { position: absolute; left: 0; top: -150px; width: 360px; height: 740px; z-index: -1; pointer-events: none; }
+.pop .ribbon svg { width: 100%; height: 100%; }
+
+/* v5 */
+.jar-link { display: inline-flex; align-items: center; justify-content: center; gap: 8px; align-self: center; }
+.jar-link img { height: 20px; width: auto; }
+.today-note {
+  position: relative; display: flex; flex-direction: column; gap: 0; text-align: left; border: 0;
+  background: #fff repeating-linear-gradient(to bottom, transparent 0 21px, #b9cde0 21px 22px) 0 6px / 100% 22px;
+  border-radius: 3px; padding: 6px 12px 7px 34px; box-shadow: 0 1px 2px rgba(67,44,34,0.12), 0 3px 10px rgba(67,44,34,0.08);
+}
+.today-note::before { content: ""; position: absolute; left: 24px; top: 0; bottom: 0; width: 1.5px; background: #e39a8f; }
+.today-note .k { font-size: 12px; font-weight: 600; line-height: 22px; color: #5c4e75; }
+.today-note .t { font-size: 14px; font-weight: 700; line-height: 22px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.add-mode { align-self: flex-start; text-align: left; padding: 4px 2px; font-size: 14px; font-weight: 600; color: var(--ink-2); }
+.day-card { display: flex; gap: 12px; align-items: center; border: 0; border-radius: 18px; padding: 12px 14px; text-align: left; }
+.day-card svg { height: 28px; width: auto; flex: none; }
+.day-card .k { font-size: 12px; font-weight: 600; }
+.day-card .t { font-size: 15px; font-weight: 700; }

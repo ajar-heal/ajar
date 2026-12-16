@@ -1,0 +1,105 @@
+{
+  "manifest_version": 3,
+  "name": "Ajar",
+  "short_name": "Ajar",
+  "version": "0.10.0",
+  "description": "Keeps the things you’re not ready for out of your feeds, until you are.",
+  "icons": {
+    "16": "assets/icons/icon-16.png",
+    "32": "assets/icons/icon-32.png",
+    "48": "assets/icons/icon-48.png",
+    "128": "assets/icons/icon-128.png"
+  },
+  "action": {
+    "default_popup": "src/popup/popup.html",
+    "default_title": "Ajar",
+    "default_icon": {
+      "16": "assets/icons/icon-16.png",
+      "32": "assets/icons/icon-32.png"
+    }
+  },
+  "options_ui": {
+    "page": "src/options/options.html",
+    "open_in_tab": true
+  },
+  "background": {
+    "service_worker": "src/background.js",
+    "scripts": [
+      "src/background.js"
+    ]
+  },
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.x.com/*",
+        "*://*.twitter.com/*",
+        "*://*.facebook.com/*",
+        "*://*.instagram.com/*",
+        "*://*.youtube.com/*",
+        "*://*.reddit.com/*",
+        "*://*.linkedin.com/*",
+        "*://*.bbc.com/*",
+        "*://*.bbc.co.uk/*",
+        "*://*.cnn.com/*",
+        "*://*.nytimes.com/*",
+        "*://*.theguardian.com/*",
+        "*://*.washingtonpost.com/*",
+        "*://*.reuters.com/*",
+        "*://*.apnews.com/*",
+        "*://*.nbcnews.com/*",
+        "*://*.cbsnews.com/*",
+        "*://*.abcnews.go.com/*",
+        "*://*.foxnews.com/*",
+        "*://*.npr.org/*",
+        "*://*.aljazeera.com/*",
+        "*://*.news.google.com/*",
+        "*://*.news.yahoo.com/*",
+        "*://*.independent.co.uk/*",
+        "*://*.telegraph.co.uk/*",
+        "*://*.dailymail.co.uk/*",
+        "*://*.sky.com/*",
+        "*://*.usatoday.com/*",
+        "*://*.politico.com/*",
+        "*://*.bloomberg.com/*",
+        "*://*.theatlantic.com/*",
+        "*://*.axios.com/*",
+        "*://*.time.com/*",
+        "*://*.abc.net.au/*",
+        "*://*.cbc.ca/*",
+        "*://*.lemonde.fr/*",
+        "*://*.spiegel.de/*",
+        "*://*.elpais.com/*",
+        "*://*.yna.co.kr/*",
+        "*://*.chosun.com/*",
+        "*://*.joongang.co.kr/*",
+        "*://*.hani.co.kr/*",
+        "*://*.news.naver.com/*",
+        "*://*.nhk.or.jp/*",
+        "*://*.scmp.com/*",
+        "*://*.straitstimes.com/*",
+        "*://*.theverge.com/*"
+      ],
+      "js": [
+        "src/shared/api.js",
+        "src/shared/modes.js",
+        "src/content/sites.js",
+        "src/content/content.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": false
+    }
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "ajar-extension@ajar-heal",
+      "strict_min_version": "121.0"
+    },
+    "safari": {
+      "strict_min_version": "16.4"
+    }
+  }
+}
