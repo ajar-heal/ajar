@@ -1,0 +1,45 @@
+import numpy as np, random, json, sys
+from PIL import Image, ImageFilter, ImageDraw, ImageOps
+S=2  # px per unit
+_j=np.load('/tmp/jarnew4.npy'); _c=np.load('/tmp/comps.npy'); _w=_j&~np.isin(_c,[4,5])
+jar=np.array(Image.fromarray((_w*255).astype(np.uint8)).resize((411*S,371*S),Image.BILINEAR))>100
+H,W=jar.shape
+closed=Image.fromarray((jar*255).astype(np.uint8)).filter(ImageFilter.MaxFilter(15))
+inv=ImageOps.invert(closed).copy(); ImageDraw.floodfill(inv,(205*S,200*S),128)
+reg=Image.fromarray(((np.array(inv)==128)*255).astype(np.uint8)).filter(ImageFilter.MaxFilter(11))
+interior=np.array(reg)>128
+interior[:int(98*S),:]=False
+Image.fromarray((interior*255).astype(np.uint8)).save('interior3.png')
+spr={k:Image.open(f'/tmp/pile/{k}.png') for k in ('boat','plane')}
+def mask(kind,sc,rot,fl):
+    im=spr[kind]
+    if fl: im=im.transpose(Image.FLIP_LEFT_RIGHT)
+    w=max(2,int(im.width/4*S*sc)); h=max(2,int(im.height/4*S*sc))
+    im=im.resize((w,h),Image.LANCZOS).rotate(rot,expand=True,resample=Image.BICUBIC)
+    return np.array(im.split()[-1])>128
+seed=int(sys.argv[1]) if len(sys.argv)>1 else 3
+random.seed(seed)
+occ=np.zeros_like(jar); out=[]
+def rest(sp,core,x):
+    h,w=sp.shape; best=None
+    for y in range(int(60*S),H-h,2):
+        if (sp & ~interior[y:y+h,x:x+w]).any():
+            if best is not None: break
+            continue
+        if (core & occ[y:y+h,x:x+w]).any(): break
+        best=y
+    return best
+for i in range(70):
+    kind=('plane','boat')[i%2]; sc=random.uniform(0.55,0.64); rot=random.uniform(-50,50); fl=random.random()<0.5
+    sp=mask(kind,sc,rot,fl); h,w=sp.shape
+    core=np.array(Image.fromarray((sp*255).astype(np.uint8)).filter(ImageFilter.MinFilter(31)))>128
+    cands=[]
+    for t in range(40):
+        x=random.randint(10*S,max(10*S+1,W-10*S-w)); y=rest(sp,core,x)
+        if y is not None: cands.append((y,x))
+    if not cands: continue
+    cands.sort(reverse=True); y,x=random.choice(cands[:2])
+    occ[y:y+h,x:x+w]|=sp
+    out.append([kind[0], round((x+w/2)/S,1), round((y+h/2)/S,1), round(sc,3), round(rot,1), int(fl)])
+print(len(out))
+json.dump(out,open(f'pile3-{seed}.json','w'))
